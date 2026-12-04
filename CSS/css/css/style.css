@@ -872,11 +872,7 @@ nav a:hover {
     width: 30px;
     height: 30px;
 }
-.hero-social-link[href*="instagram"] img,
-.hero-social-link img[alt="Instagram"] {
-    width: 28px;
-    height: 28px;
-}
+
 
 .hero-social-link:hover {
     transform: translateY(-5px);
