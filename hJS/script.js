@@ -107,3 +107,54 @@ document.addEventListener("keydown", (event) => {
         lightbox.classList.remove("active");
     }
 });
+
+function openProject() {
+    document.getElementById("projectModal").classList.add("active");
+}
+
+function closeProject() {
+    document.getElementById("projectModal").classList.remove("active");
+}
+
+// Membuka detail project
+function openProject() {
+    let modal = document.getElementById("projectModal");
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+// Menutup detail project
+function closeProject() {
+    let modal = document.getElementById("projectModal");
+
+    modal.classList.remove("active");
+    document.body.style.overflow = "auto";
+}
+
+// Menutup ketika area luar diklik
+document.getElementById("projectModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeProject();
+    }
+});
+
+// Menutup dengan tombol Escape
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeProject();
+    }
+});
+function openDashboard() {
+    document.getElementById("dashboardModal")
+        .classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeDashboard() {
+    document.getElementById("dashboardModal")
+        .classList.remove("active");
+
+    document.body.style.overflow = "auto";
+}

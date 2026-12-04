@@ -1,4 +1,5 @@
-*{
+/* 1. RESET & GLOBAL */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -6,16 +7,17 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background: #02050b;
     position: relative;
+    isolation: isolate;
     min-height: 100vh;
     overflow-x: hidden;
     color: #f5f5f5;
-    isolation: isolate;
+    background: #02050b;
+    font-family: 'Poppins', sans-serif;
 }
 
 button,
@@ -24,7 +26,8 @@ textarea,
 select {
     font-family: inherit;
 }
-/*BACKGROUNF*/
+
+/* 2. BACKGROUND GLOW */
 body::before {
     content: "";
     position: fixed;
@@ -66,7 +69,8 @@ body::after {
     filter: blur(45px);
     opacity: 0.8;
 }
-/*heading*/
+
+/* 3. CONTAINER & HEADING */
 .container {
     width: 100%;
     max-width: 960px;
@@ -85,26 +89,44 @@ h2 {
 }
 
 h2 {
-    font-size: 32px;
     margin-bottom: 36px;
+    font-size: 32px;
 }
-/*NAVBAR*/
+
+section {
+    scroll-margin-top: 100px;
+}
+
+/* 4. NAVBAR */
 .navbar-wrapper {
     position: sticky;
     top: 16px;
-    z-index: 100;
+    z-index: 1000;
     display: flex;
     justify-content: center;
+    width: 100%;
     padding: 0 16px;
+    transition: transform 0.35s ease;
+}
+
+.navbar-wrapper:hover {
+    transform: translateY(-2px);
+}
+
+.navbar {
+    position: relative;
+    z-index: 1000;
+    width: auto;
+    max-width: 100%;
 }
 
 .navbar ul {
     display: flex;
     align-items: center;
     justify-content: center;
-    list-style: none;
     gap: 24px;
     padding: 12px 32px;
+    list-style: none;
     background: rgba(228, 231, 236, 0.15);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -113,76 +135,91 @@ h2 {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
 }
 
-.navbar a {
+.navbar ul li a {
+    position: relative;
+    display: inline-block;
+    padding: 9px 13px;
     color: #ffffff;
-    text-decoration: none;
     font-size: 14px;
-    transition: color 0.25s ease;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 30px;
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.navbar a:hover {
-    color: #c2f5c9;
+.navbar ul li a:hover {
+    color: #ebfdbd;
+    background: rgba(0, 255, 136, 0.08);
+    transform: translateY(-2px);
 }
+
+.navbar ul li a:active {
+    transform: scale(0.96);
+}
+
+.navbar ul li a.active {
+    color: #fdfffe;
+    background: rgba(0, 255, 136, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(0, 255, 136, 0.15);
+}
+
 nav a {
     display: inline-block;
     transition: transform 0.3s ease, color 0.3s ease;
 }
 
 nav a:hover {
-    transform: translateY(-4px);
     color: #4b7d50;
+    transform: translateY(-4px);
 }
 
-/*TEKS WELCOME*/
+/* 5. HERO / WELCOME */
 .hero {
     position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    text-align: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
     padding: 20px;
+    text-align: center;
 }
 
-/*TEKS DIBAWAH WELCOME*/
 .hero::before {
     content: "CREATIVE PORTFOLIO  /  2026";
     position: absolute;
     top: 25%;
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'Poppins', sans-serif;
+    color: rgba(220, 245, 225, 0.65);
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 4px;
-    color: rgba(220, 245, 225, 0.65);
     white-space: nowrap;
     animation: fadeIn 1.2s ease both;
 }
 
 .hero h1 {
-    font-family: 'Poppins', sans-serif;
+    margin-bottom: 12px;
     font-size: 90px;
     font-weight: 800;
     letter-spacing: 1px;
-    margin-bottom: 12px;
     background: linear-gradient(90deg, #d8e9d6, #ffffff, #c2d48c);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation:
-        welcomeIn 1s ease both,
-        textGlow 6s ease-in-out infinite;
+    animation: welcomeIn 1s ease both, textGlow 6s ease-in-out infinite;
 }
 
 .hero p {
-    font-family: 'Poppins', sans-serif;
+    color: #ededf8;
     font-size: 24px;
     font-weight: 500;
-    color: #ededf8;
     animation: subtitleIn 1.3s ease both;
 }
 
@@ -196,86 +233,57 @@ nav a:hover {
     border-radius: 10px;
 }
 
-/*FITUR SCROLL*/
 .hero .scroll-indicator {
     position: absolute;
     bottom: 35px;
     left: 50%;
-    transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    font-family: 'Poppins', sans-serif;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.55);
     font-size: 10px;
     letter-spacing: 3px;
-    color: rgba(255, 255, 255, 0.55);
 }
 
 .scroll-indicator span {
     width: 1px;
     height: 35px;
-    background: linear-gradient(
-        to bottom,
-        rgba(200, 255, 210, 0.8),
-        transparent
-    );
+    background: linear-gradient(to bottom, rgba(200, 255, 210, 0.8), transparent);
 }
-/*ANIMASIIII*/
+
 @keyframes welcomeIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes subtitleIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes textGlow {
-    0% {
-        background-position: 0% center;
-    }
-    50% {
-        background-position: 100% center;
-    }
-    100% {
-        background-position: 0% center;
-    }
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
-/*SAYA SENDIRI*/
+
+/* 6. ABOUT ME */
 .about-me {
-    text-align: center;
     padding: 20px;
     color: #f5f5f5;
-    font-family: 'Poppins', sans-serif;
+    text-align: center;
 }
 
 .about-me h1 {
+    margin-bottom: 40px;
     font-size: 32px;
     font-weight: 700;
-    margin-bottom: 40px;
 }
 
 .about-card {
@@ -286,8 +294,8 @@ nav a:hover {
     gap: 30px;
     width: 650px;
     max-width: 90%;
-    padding: 30px;
     margin: 0 auto;
+    padding: 30px;
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -297,11 +305,11 @@ nav a:hover {
 }
 
 .about-card img {
+    flex-shrink: 0;
     width: 180px;
     height: 180px;
     object-fit: cover;
     border-radius: 15px;
-    flex-shrink: 0;
 }
 
 .about-text {
@@ -311,17 +319,17 @@ nav a:hover {
 }
 
 .about-text p {
+    margin-bottom: 14px;
     color: #ece7e7;
     font-size: 15px;
-    margin-bottom: 14px;
     line-height: 1.7;
 }
 
 .about-text p:last-child {
     margin-bottom: 0;
 }
-/*SKILL-APLKIASI*/
 
+/* 7. SKILLS */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -350,44 +358,40 @@ nav a:hover {
 }
 
 .skills-grid img {
+    display: block;
+    flex-shrink: 0;
     width: 50px !important;
     height: 50px !important;
     max-width: 50px;
     max-height: 50px;
     object-fit: contain;
-    display: block;
-    flex-shrink: 0;
     border-radius: 10px;
 }
 
 .skill-header h3 {
-    font-size: 18px;
     margin: 0;
-    font-weight: 700;
     color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
 }
 
 .skills-grid .skill-item p {
     width: 100%;
     min-width: 0;
     min-height: 74px;
-    padding: 16px 24px;
     margin: 0;
+    padding: 16px 24px;
+    overflow-wrap: anywhere;
+    color: #ffffff;
     background: rgba(255, 255, 255, 0.10);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 30px;
-    color: white;
     font-size: 14px;
     line-height: 1.6;
-    overflow-wrap: anywhere;
 }
 
-/* Optional skill-card hover effect */
 .skill-card {
-    transition:
-        transform 0.3s ease,
-        background 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .skill-card:hover {
@@ -396,7 +400,6 @@ nav a:hover {
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
 }
 
-/*LOGO KLIK*/
 .skill-logo-link {
     display: inline-flex;
     align-items: center;
@@ -404,18 +407,18 @@ nav a:hover {
     width: 60px;
     height: 60px;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 16px;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
     transition: all 0.3s ease;
 }
 
 .skill-logo-link img {
+    display: block;
     width: 42px;
     height: 42px;
     object-fit: contain;
-    display: block;
     transition: transform 0.3s ease;
 }
 
@@ -425,500 +428,15 @@ nav a:hover {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-.skill-logo-link:hover img {
-    transform: scale(1.1);
-}
-
-.skill-logo-link:active img {
-    transform: scale(0.95);
-}
+.skill-logo-link:hover img { transform: scale(1.1); }
+.skill-logo-link:active img { transform: scale(0.95); }
 
 .skill-logo-link:focus-visible {
     outline: 2px solid #d8e9d6;
     outline-offset: 4px;
 }
 
-/*SERTIF*/
-.cert-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    max-width: 678px;
-    margin: 0 auto;
-    gap: 24px;
-}
-
-.cert-card {
-    grid-column: span 2;
-    width: auto;
-    padding: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 16px;
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.2),
-        inset 0 1px 1px rgba(255, 255, 255, 0.15);
-    text-align: center;
-    transition: all 0.3s ease;
-}
-
-/* Mengatur sertifikat ke-4 dan ke-5 agar berada di tengah */
-.cert-card:nth-child(4) {
-    grid-column: 2 / span 2;
-}
-
-.cert-card:nth-child(5) {
-    grid-column: 4 / span 2;
-}
-
-.cert-card:hover {
-    transform: translateY(-6px);
-    background: rgba(255, 255, 255, 0.13);
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.3),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2);
-}
-
-.cert-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 20px;
-}
-
-.cert-card p {
-    font-size: 13px;
-    font-weight: 500;
-    color: #ffffff;
-    line-height: 1.5;
-}
-
-/* Tampilan tablet dan HP */
-@media (max-width: 700px) {
-    .cert-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 460px;
-    }
-
-    .cert-card,
-    .cert-card:nth-child(4),
-    .cert-card:nth-child(5) {
-        grid-column: span 1;
-    }
-}
-
-@media (max-width: 450px) {
-    .cert-grid {
-        grid-template-columns: 1fr;
-        max-width: 240px;
-    }
-}
-/*BUTTON*/
-.btn-secondary {
-    display: inline-block;
-    padding: 12px 32px;
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 50px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-}
-/*FPRUM KONTAK*/
-.contact-form {
-    max-width: 580px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 16px 20px;
-    color: #ffffff;
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
-    font-size: 14px;
-    outline: none;
-    transition:
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: rgba(190, 247, 212, 0.6);
-    box-shadow: 0 0 12px rgba(100, 255, 160, 0.2);
-}
-
-.contact-form button {
-    padding: 14px 32px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    font-weight: 600;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    align-self: center;
-    min-width: 180px;
-}
-
-.contact-form button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: translateY(-2px);
-}
-/*IG-GITHUB-WA ICON*/
-.social-icons {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center; /* center Instagram + GitHub as a group */
-    gap: 12px;
-    width: 100%;
-    margin: 0 auto;
-}
-
-.social-icons a {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 14px;
-    box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.2),
-        inset 0 1px 1px rgba(255, 255, 255, 0.12);
-    transition: all 0.3s ease;
-}
-
-.social-icons img {
-    width: 34px;
-    height: 34px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-}
-
-.social-icons a:hover {
-    transform: translateY(-4px);
-    background: rgba(0, 255, 120, 0.12);
-    border-color: rgba(0, 255, 120, 0.35);
-    box-shadow: 0 0 18px rgba(0, 255, 120, 0.15);
-}
-/*FOOTER*/
-.footer {
-    text-align: center;
-    padding: 48px 20px 36px;
-    font-size: 14px;
-    color: #fbfbf9;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    margin-top: 30px;
-}
-/*TANLET RESPONSIF*/
-
-@media (max-width: 768px) {
-    .container {
-        padding: 60px 20px;
-    }
-
-    .about-card {
-        width: 90%;
-        gap: 20px;
-    }
-
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-    }
-
-    .navbar ul {
-        gap: 12px;
-        padding: 10px 18px;
-    }
-
-    .navbar a {
-        font-size: 13px;
-    }
-
-    .hero::before {
-        top: 28%;
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
-
-    .hero .scroll-indicator {
-        bottom: 25px;
-    }
-}
-/*MODE HP RESPONSIF*/
-
-@media (max-width: 600px) {
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    .about-card {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
-        padding: 25px;
-    }
-
-    .about-text {
-        text-align: center;
-    }
-
-    .skills-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
-    }
-
-    .skill-header {
-        justify-content: flex-start;
-    }
-
-    .skills-grid .skill-item p {
-        text-align: left;
-    }
-
-    .navbar-wrapper {
-        width: 100%;
-        padding: 0 10px;
-        overflow: hidden;
-    }
-
-    .navbar ul {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        width: max-content;
-        max-width: 100%;
-        gap: 14px;
-        padding: 12px 16px;
-        overflow-x: auto;
-        white-space: nowrap;
-        border-radius: 30px;
-    }
-
-    .navbar ul::-webkit-scrollbar {
-        display: none;
-    }
-
-    .navbar a {
-        font-size: 11px;
-        flex-shrink: 0;
-    }
-
-    .cert-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        justify-items: center;
-        align-items: start;
-        width: 100%;
-        gap: 24px;
-        padding: 0 10px;
-    }
-
-    .cert-card {
-        width: 100%;
-        max-width: 300px;
-        min-width: 0;
-        padding: 12px;
-        margin: 0 auto;
-        border-radius: 18px;
-    }
-
-    .cert-card img {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        height: 160px;
-        max-height: 160px;
-        object-fit: contain;
-        margin: 0 auto 12px;
-        border-radius: 10px;
-    }
-
-    .cert-card p {
-        width: 100%;
-        font-size: 13px;
-        line-height: 1.5;
-        text-align: center;
-        overflow-wrap: anywhere;
-    }
-
-    .container h2 {
-        font-size: 28px;
-        margin-bottom: 28px;
-    }
-
-    .container {
-        padding: 50px 15px;
-    }
-}
-
-/* Small mobile */
-@media (max-width: 380px) {
-    .navbar ul {
-        gap: 10px;
-        padding: 10px 12px;
-    }
-
-    .navbar a {
-        font-size: 10px;
-    }
-
-    .cert-card {
-        max-width: 270px;
-        padding: 10px;
-    }
-
-    .cert-card img {
-        height: 145px;
-        max-height: 145px;
-    }
-
-    .container h2 {
-        font-size: 25px;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .hero h1,
-    .hero p,
-    .hero::before {
-        animation: none;
-    }
-}
-/* KONTAK */
-#contact .contact-glass {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 34px;
-    width: 100%;
-    max-width: 580px;
-    margin: 24px auto 0;
-    padding: 10px 0;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
-#contact .contact-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    color: rgba(255, 255, 255, 0.86);
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color 0.3s ease, transform 0.3s ease;
-}
-
-#contact .contact-item img {
-    width: 28px !important;
-    height: 28px !important;
-    max-width: 28px;
-    max-height: 28px;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-    filter: brightness(0) invert(1);
-    transform: none;
-}
-
-#contact .contact-item img[alt="WhatsApp"] {
-    width: 22px !important;
-    height: 22px !important;
-    max-width: 22px;
-    max-height: 22px;
-}
-
-#contact .contact-item:hover {
-    color: #ddf1b8;
-    transform: translateY(-3px);
-}
-/*NAVBAR INTERAKTIF*/
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
-}
-
-.navbar-wrapper {
-    transition: transform 0.35s ease;
-}
-
-.navbar-wrapper:hover {
-    transform: translateY(-2px);
-}
-
-.navbar ul li a {
-    position: relative;
-    display: inline-block;
-    padding: 9px 13px;
-    border-radius: 30px;
-    transition:
-        color 0.3s ease,
-        background 0.3s ease,
-        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.navbar ul li a:hover {
-    color: #ebfdbd;
-    background: rgba(0, 255, 136, 0.08);
-    transform: translateY(-2px);
-}
-
-.navbar ul li a:active {
-    transform: scale(0.96);
-}
-
-.navbar ul li a.active {
-    color: #fdfffe;
-    background: rgba(0, 255, 136, 0.12);
-    box-shadow: inset 0 0 0 1px rgba(0, 255, 136, 0.15);
-}
-/*CADSNGAN REVEAL JS*/
-.reveal {
-    opacity: 1;
-    transform: none;
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: none;
-}
-/*SKILL CARD*/
+/* Skill cards yang digunakan di bagian #skills */
 #skills .skills-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -933,37 +451,46 @@ html {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
     padding: 24px;
+    overflow: hidden;
+    box-sizing: border-box;
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 18px;
-    transition:
-        transform 0.3s ease,
-        background 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 #skills .skill-card img {
+    display: block;
     width: 48px !important;
     height: 48px !important;
     max-width: 48px;
     max-height: 48px;
-    object-fit: contain;
-    display: block;
     margin: 0 0 4px;
+    object-fit: contain;
 }
 
 #skills .skill-card h3 {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin: 0;
-    color: #fff;
-    font-size: 17px;
+    overflow-wrap: anywhere;
+    color: #ffffff;
+    font-size: clamp(14px, 1.5vw, 17px);
     font-weight: 600;
+    line-height: 1.5;
 }
 
 #skills .skill-card p {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin: 0;
+    overflow-wrap: anywhere;
     color: rgba(255, 255, 255, 0.74);
     font-size: 13px;
     line-height: 1.7;
@@ -975,30 +502,509 @@ html {
     border-color: rgba(239, 254, 197, 0.803);
     box-shadow: 0 12px 30px rgba(0, 255, 136, 0.07);
 }
-/*PORTFOLIO MOCKUP*/
-#portfolio .portfolio-showcase {
+
+/* 8. CERTIFICATES */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 678px;
+    margin: 0 auto;
+}
+
+.cert-card {
+    grid-column: span 2;
+    width: auto;
+    padding: 14px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.cert-card:nth-child(4) { grid-column: 2 / span 2; }
+.cert-card:nth-child(5) { grid-column: 4 / span 2; }
+
+.cert-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.cert-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.cert-card p {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* 9. BUTTONS */
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 32px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.view-project {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 12px 28px;
+    color: #c8f5c9;
+    background: rgba(120, 180, 120, 0.12);
+    border: 1px solid #8fca91;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.view-project:hover {
+    transform: translateY(-4px);
+    color: #07120b;
+    background: #8fca91;
+    box-shadow: 0 8px 25px rgba(100, 200, 120, 0.25);
+}
+
+/* 10. CONTACT FORM */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px 20px;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: rgba(190, 247, 212, 0.6);
+    box-shadow: 0 0 12px rgba(100, 255, 160, 0.2);
+}
+
+.contact-form button {
+    align-self: center;
+    min-width: 180px;
+    padding: 14px 32px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 11. SOCIAL ICONS */
+.social-icons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.social-icons a {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    transition: all 0.3s ease;
+}
+
+.social-icons img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.social-icons a:hover {
+    transform: translateY(-4px);
+    background: rgba(0, 255, 120, 0.12);
+    border-color: rgba(0, 255, 120, 0.35);
+    box-shadow: 0 0 18px rgba(0, 255, 120, 0.15);
+}
+
+#contact {
+    background: radial-gradient(circle at 50% 50%, rgba(0, 255, 130, 0.08), transparent 65%);
+}
+
+#contact img {
+    max-width: 100%;
+    height: auto;
+}
+
+#contact .social-links,
+#contact .social-icons,
+#contact .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    width: 100%;
+}
+
+#contact .social-links img,
+#contact .social-icons img,
+#contact .contact-links img,
+#contact .social-links i,
+#contact .social-icons i,
+#contact .contact-links i {
+    width: 28px;
+    height: 28px;
+    max-width: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+    font-size: 28px;
+}
+
+#contact a {
+    color: #e8fff3;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+#contact a:hover { color: #9ccdb6; }
+
+#contact .contact-glass,
+.contact-glass {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+#contact .contact-glass {
+    gap: 34px;
+    max-width: 580px;
+    margin: 24px auto 0;
+    padding: 10px 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.contact-glass .contact-item,
+#contact .contact-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    color: rgba(255, 255, 255, 0.86);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.35s ease,
+        filter 0.45s ease;
+    will-change: transform;
+}
+
+.contact-glass .contact-item img,
+#contact .contact-item img {
+    display: block;
+    flex: 0 0 28px;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    max-width: 28px !important;
+    max-height: 28px !important;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transform: none;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.45s ease;
+    transform-origin: center;
+}
+
+#contact .contact-item img[alt="WhatsApp"] {
+    flex-basis: 22px;
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+}
+
+.contact-glass .contact-item img[alt="WhatsApp"] {
+    flex-basis: 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    max-width: 24px !important;
+    max-height: 24px !important;
+}
+
+#contact .contact-item img[alt="Instagram"] {
+    width: 29px !important;
+    height: 29px !important;
+    max-width: 29px;
+    max-height: 29px;
+    transform: scale(1.2);
+}
+
+.contact-glass .contact-item:hover,
+#contact .contact-item:hover {
+    transform: translateY(-5px);
+    color: #ddf1b8 !important;
+    filter: drop-shadow(0 4px 12px rgba(190, 255, 210, 0.15));
+}
+
+.contact-glass .contact-item:hover img,
+#contact .contact-item:hover img {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 5px rgba(190, 255, 210, 0.35));
+}
+
+.contact-glass .contact-item:active,
+#contact .contact-item:active {
+    transform: translateY(-1px) scale(0.97);
+}
+
+/* 12. HERO SOCIALS */
+.hero-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.hero-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-social-link img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+.hero-social-link[href*="instagram"] img,
+.hero-social-link img[alt="Instagram"] {
+    width: 30px;
+    height: 30px;
+}
+.hero-social-link[href*="instagram"] img,
+.hero-social-link img[alt="Instagram"] {
+    width: 28px;
+    height: 28px;
+}
+
+.hero-social-link:hover {
+    transform: translateY(-5px);
+    background: rgba(0, 255, 136, 0.10);
+    border-color: rgba(190, 255, 210, 0.35);
+    box-shadow: 0 10px 25px rgba(0, 255, 136, 0.08), 0 0 12px rgba(190, 255, 210, 0.08);
+}
+
+.hero-social-link:hover img {
+    transform: scale(1.12);
+    filter: brightness(0) invert(1) drop-shadow(0 0 4px rgba(200, 255, 220, 0.5));
+}
+
+.hero-social-link:active { transform: scale(0.96); }
+
+/* 13. PORTFOLIO / PROJECTS */
+.portfolio-showcase {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
     width: 100%;
-    max-width: 850px;
-    margin: 30px auto 0;
-    padding: 26px 22px 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+    box-sizing: border-box;
     text-align: center;
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 24px;
-    overflow: hidden;
 }
+
+#portfolio .portfolio-showcase {
+    gap: 20px;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 26px 22px 30px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.035);
+    border-color: rgba(255, 255, 255, 0.09);
+}
+
+.portfolio-projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.portfolio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 750px;
+    margin: 40px auto 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.portfolio-image {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.portfolio-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.portfolio-content {
+    width: 100%;
+    padding: 22px 18px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.portfolio-content span {
+    color: #b8d98c;
+    font-size: 12px;
+}
+
+.portfolio-content h3 {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.portfolio-content p {
+    max-width: 550px;
+    margin: 12px auto 20px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+#portfolio .portfolio-showcase p {
+    max-width: 580px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#portfolio .portfolio-showcase .btn-secondary { margin-top: 2px; }
 
 #portfolio .portfolio-mockup {
     display: block;
-    width: 100%;
-    max-width: 440px;
+    width: 360px;
+    max-width: 85%;
     height: auto;
-    max-height: 360px;
-    margin: 0 auto;
+    max-height: 260px;
+    margin: 0 auto 20px;
+    padding: 0;
     object-fit: contain;
     object-position: center;
     background: transparent;
@@ -1011,22 +1017,148 @@ html {
     filter: drop-shadow(0 20px 32px rgba(0, 255, 136, 0.10));
 }
 
-#portfolio .portfolio-showcase p {
-    max-width: 580px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.76);
+/* 14. PROJECT DETAIL MODAL */
+.project-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+}
+
+.project-modal.active { display: flex; }
+
+.project-detail {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    padding: 40px;
+    overflow-y: auto;
+    color: #ffffff;
+    background: #101512;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    animation: modalShow 0.3s ease;
+}
+
+@keyframes modalShow {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 22px;
+    padding: 4px 10px;
+    color: #ffffff;
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.close-btn:hover { color: #b9e8c0; }
+
+.project-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.project-heading span {
+    color: #9bc9a3;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.project-heading h2 {
+    margin: 12px 0;
+    font-size: 30px;
+}
+
+.project-heading p {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.project-preview {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+}
+
+.laptop-preview,
+.mobile-preview { text-align: center; }
+
+.project-preview img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+#dashboardModal .project-preview img {
+    max-height: 450px;
+    border-radius: 15px;
+}
+
+.project-preview p {
+    margin-top: 10px;
+    color: #b9e8c0;
+    font-size: 13px;
+}
+
+.project-description {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 35px;
+    margin-top: 30px;
+}
+
+.project-description h3 {
+    margin-bottom: 12px;
+    color: #b9e8c0;
+}
+
+.about-project p {
+    color: #cccccc;
     font-size: 14px;
     line-height: 1.8;
 }
 
-#portfolio .portfolio-showcase .btn-secondary {
-    margin-top: 2px;
-}
-/*SERTIF MENYALA*/
-.cert-card img {
-    cursor: pointer;
+.project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
+.project-info div {
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+.project-info span {
+    color: #9bc9a3;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.project-info p {
+    margin-top: 5px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+/* 15. CERTIFICATE LIGHTBOX */
 .lightbox {
     position: fixed;
     inset: 0;
@@ -1048,10 +1180,10 @@ html {
 
 .lightbox img {
     display: block;
-    max-width: 90vw;
-    max-height: 85vh;
     width: auto;
     height: auto;
+    max-width: 90vw;
+    max-height: 85vh;
     object-fit: contain;
     border-radius: 12px;
 }
@@ -1061,7 +1193,7 @@ html {
     top: 18px;
     right: 26px;
     padding: 4px 10px;
-    color: #fff;
+    color: #ffffff;
     background: transparent;
     border: 0;
     font-size: 38px;
@@ -1069,390 +1201,137 @@ html {
     cursor: pointer;
 }
 
-/* FIX UKURAN GAMBAR PORTFOLIO */
+/* 16. TYPING & REVEAL */
+#typing-text { color: #90c0a9c6; }
 
-#portfolio .portfolio-showcase {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    width: 100% !important;
-    max-width: 800px !important;
-    margin: 30px auto !important;
-    overflow: hidden !important;
-}
-
-#portfolio .portfolio-showcase img.portfolio-mockup {
-    display: block !important;
-
-    /* Ukuran gambar */
-    width: 360px !important;
-    max-width: 85% !important;
-    height: auto !important;
-    max-height: 260px !important;
-
-    object-fit: contain !important;
-    object-position: center !important;
-
-    margin: 0 auto 20px !important;
-    padding: 0 !important;
-
+.reveal,
+.reveal.active {
+    opacity: 1;
     transform: none;
 }
 
-/* Ukuran di HP */
-@media (max-width: 600px) {
-    #portfolio .portfolio-showcase img.portfolio-mockup {
-        width: 300px !important;
-        max-width: 85% !important;
-        max-height: 220px !important;
-    }
-}
-#typing-text {
-    color: #90c0a9c6;
+/* 17. FOOTER */
+.footer {
+    margin-top: 30px;
+    padding: 48px 20px 36px;
+    color: #fbfbf9;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 14px;
+    text-align: center;
 }
 
-/* ===== FIX CONTACT SOCIAL ICONS ===== */
-
-/* Batasi ukuran gambar di bagian Contact */
-#contact img {
-    max-width: 100%;
-    height: auto;
-}
-
-/* Ukuran ikon sosial media */
-#contact .social-links img,
-#contact .social-icons img,
-#contact .contact-links img,
-#contact .social-links i,
-#contact .social-icons i,
-#contact .contact-links i {
-    width: 28px;
-    height: 28px;
-    max-width: 28px;
-    object-fit: contain;
-    font-size: 28px;
-    flex-shrink: 0;
-}
-
-/* Rapikan posisi link sosial media */
-#contact .social-links,
-#contact .social-icons,
-#contact .contact-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 35px;
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-/* Hilangkan warna ungu dan garis bawah */
-#contact a {
-    color: #e8fff3;
-    text-decoration: none;
-    transition: 0.3s ease;
-}
-
-#contact a:hover {
-    color: #9ccdb6;
-}
-
-/* Kurangi glow hijau yang terlalu terang */
-#contact {
-    background:
-        radial-gradient(
-            circle at 50% 50%,
-            rgba(0, 255, 130, 0.08),
-            transparent 65%
-        );
-}
-
-/* Pastikan navbar tetap di atas */
-nav,
-.navbar {
-    z-index: 1000;
-}
-
-/* ===== FIX LOGO SOCIAL MEDIA YANG TERLALU BESAR ===== */
-
-.contact-glass {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    flex-wrap: wrap !important;
-    gap: 30px !important;
-    width: 100% !important;
-    max-width: 600px !important;
-    margin: 30px auto !important;
-}
-
-/* Ukuran logo Instagram, GitHub, dan WhatsApp */
-.contact-glass .contact-item img {
-    display: block !important;
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    min-height: 28px !important;
-    max-width: 28px !important;
-    max-height: 28px !important;
-    object-fit: contain !important;
-    flex: 0 0 28px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-}
-
-/* Logo WhatsApp sedikit lebih kecil */
-.contact-glass .contact-item img[alt="WhatsApp"] {
-    width: 24px !important;
-    height: 24px !important;
-    min-width: 24px !important;
-    min-height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
-    flex: 0 0 24px !important;
-}
-/* Posisi tulisan di samping logo */
-.contact-glass .contact-item {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 10px !important;
-    width: auto !important;
-    color: #ffffff !important;
-    text-decoration: none !important;
-}
-
-/* ===== SMOOTH SOCIAL MEDIA ANIMATION ===== */
-
-.contact-glass .contact-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.35s ease,
-        filter 0.45s ease;
-
-    will-change: transform;
-}
-
-/* Animasi logo */
-.contact-glass .contact-item img {
-    transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.45s ease;
-
-    transform-origin: center;
-}
-
-/* Saat mouse diarahkan */
-.contact-glass .contact-item:hover {
-    transform: translateY(-5px);
-    color: #ddf1b8 !important;
-    filter: drop-shadow(0 4px 12px rgba(190, 255, 210, 0.15));
-}
-
-/* Logo sedikit membesar */
-.contact-glass .contact-item:hover img {
-    transform: scale(1.12);
-    filter: drop-shadow(0 0 5px rgba(190, 255, 210, 0.35));
-}
-
-/* Saat diklik */
-.contact-glass .contact-item:active {
-    transform: translateY(-1px) scale(0.97);
-}
-
-/* Animasi lebih nyaman di HP */
-@media (hover: none) {
-    .contact-glass .contact-item:hover {
-        transform: none;
-        filter: none;
-    }
-
-    .contact-glass .contact-item:hover img {
-        transform: none;
-        filter: none;
-    }
-}
-
-/* Kurangi animasi jika pengguna memilih gerakan minimal */
-@media (prefers-reduced-motion: reduce) {
-    .contact-glass .contact-item,
-    .contact-glass .contact-item img {
-        transition: none !important;
-    }
-}
-
-/* Tampilan HP */
-@media (max-width: 600px) {
-    .contact-glass {
-        gap: 18px !important;
-    }
-
-    .contact-glass .contact-item img {
-        width: 24px !important;
-        height: 24px !important;
-        min-width: 24px !important;
-        min-height: 24px !important;
-        max-width: 24px !important;
-        max-height: 24px !important;
-        flex-basis: 24px !important;
-    }
-}
-
-/* ===== FIX TEKS SKILLS KELUAR DARI CARD ===== */
-
-#skills .skills-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-}
-
-#skills .skill-card {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    overflow: hidden;
-}
-
-/* Judul skill */
-#skills .skill-card h3 {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    word-break: normal !important;
-
-    font-size: clamp(14px, 1.5vw, 17px) !important;
-    line-height: 1.5;
-}
-
-/* Deskripsi skill */
-#skills .skill-card p {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    word-break: normal !important;
-
-    font-size: 13px !important;
-    line-height: 1.7;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    #skills .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
-
-    #skills .skill-card {
-        padding: 16px !important;
-    }
-
-    #skills .skill-card h3 {
-        font-size: 15px !important;
-    }
-
-    #skills .skill-card p {
-        font-size: 12px !important;
-    }
-}
-
-/* HP kecil */
-@media (max-width: 380px) {
-    #skills .skills-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-    }
-}
-/*Navbar fix*/
-/* Tablet */
+/* 18. RESPONSIVE — TABLET */
 @media (max-width: 768px) {
-    /* Navbar */
+    .container { padding: 60px 20px; }
+
+    .about-card {
+        width: 90%;
+        gap: 20px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .hero::before {
+        top: 28%;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hero .scroll-indicator { bottom: 25px; }
+
     .navbar-wrapper {
-        position: sticky;
         top: 10px;
-        width: 100%;
-        padding: 0 12px;
+        padding: 0 10px;
         overflow: visible;
         transform: none;
     }
 
-    .navbar {
+    .navbar,
+    .navbar ul {
         width: 100%;
         max-width: 100%;
+        min-width: 0;
     }
 
     .navbar ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-
-        width: 100%;
-        max-width: 100%;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
         gap: 4px;
-
-        padding: 8px;
-        margin: 0 auto;
-
-        border-radius: 22px;
-        overflow: visible;
+        margin: 0;
+        padding: 8px 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        border-radius: 30px;
+        scrollbar-width: none;
     }
 
-    .navbar ul li {
-        flex: 0 0 auto;
-    }
+    .navbar ul::-webkit-scrollbar { display: none; }
+    .navbar ul li { flex: 0 0 auto; }
 
     .navbar ul li a {
-        display: inline-block;
         padding: 8px 10px;
-        font-size: 12px;
-        white-space: nowrap;
+        font-size: 11px;
     }
 
-    /* Skills: 2 kolom di tablet */
     #skills .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 16px !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
         width: 100%;
         max-width: 100%;
     }
 
-    #skills .skill-card {
-        width: 100%;
-        min-width: 0;
-        padding: 20px;
+    #skills .skill-card { padding: 20px; }
+    #skills .skill-card h3 { font-size: 16px; }
+    #skills .skill-card p { font-size: 13px; }
+
+    .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 460px;
     }
 
-    #skills .skill-card h3 {
-        font-size: 16px;
-        overflow-wrap: anywhere;
+    .cert-card,
+    .cert-card:nth-child(4),
+    .cert-card:nth-child(5) {
+        grid-column: span 1;
     }
 
-    #skills .skill-card p {
-        font-size: 13px;
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-    }
+    .portfolio-projects { grid-template-columns: 1fr; }
 }
 
-/* HP */
+/* 19. RESPONSIVE — MOBILE */
 @media (max-width: 600px) {
-    /* Navbar mobile */
-    .navbar-wrapper {
-        padding: 0 10px;
+    .container { padding: 50px 15px; }
+    .container h2 { margin-bottom: 28px; font-size: 28px; }
+
+    .hero h1 { font-size: 48px; }
+    .hero p { font-size: 16px; }
+
+    .about-card {
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+        text-align: center;
     }
+
+    .about-text { text-align: center; }
+
+    .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .skill-header { justify-content: flex-start; }
+    .skills-grid .skill-item p { text-align: left; }
+
+    .navbar-wrapper { padding: 0 10px; }
 
     .navbar ul {
         gap: 3px;
-        padding: 7px;
+        padding: 7px 8px;
         border-radius: 20px;
     }
 
@@ -1461,10 +1340,85 @@ nav,
         font-size: 11px;
     }
 
-    /* Skills: 1 kolom supaya tidak sempit */
+    .cert-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-items: start;
+        width: 100%;
+        gap: 24px;
+        padding: 0 10px;
+    }
+
+    .cert-card {
+        width: 100%;
+        max-width: 300px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .cert-card img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 160px;
+        max-height: 160px;
+        margin: 0 auto 12px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    .cert-card p {
+        width: 100%;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    .contact-glass { gap: 18px !important; }
+
+    .contact-glass .contact-item img {
+        flex-basis: 24px !important;
+        width: 24px !important;
+        height: 24px !important;
+        min-width: 24px !important;
+        min-height: 24px !important;
+        max-width: 24px !important;
+        max-height: 24px !important;
+    }
+
+    .hero-socials {
+        gap: 14px;
+        margin-top: 20px;
+    }
+
+    .hero-social-link {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+    }
+
+    .hero-social-link img {
+        width: 22px;
+        height: 22px;
+    }
+
+    #portfolio .portfolio-mockup {
+        width: 300px;
+        max-width: 85%;
+        max-height: 220px;
+    }
+
+    .portfolio-showcase { padding: 15px; }
+    .portfolio-content { padding: 18px 12px; }
+    .portfolio-image img { max-height: 280px; }
+
     #skills .skills-grid {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 18px !important;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
         width: 100%;
         max-width: 100%;
         margin-top: 20px;
@@ -1488,201 +1442,93 @@ nav,
     #skills .skill-card h3 {
         font-size: 17px;
         line-height: 1.5;
-        overflow-wrap: anywhere;
     }
 
     #skills .skill-card p {
         width: 100%;
         font-size: 13px;
         line-height: 1.7;
-        overflow-wrap: anywhere;
     }
 
-    #skills.container {
-        padding: 50px 18px;
+    #skills.container { padding: 50px 18px; }
+
+    .project-modal { padding: 10px; }
+
+    .project-detail {
+        max-height: 92vh;
+        padding: 35px 18px;
+    }
+
+    .project-heading h2 { font-size: 21px; }
+    .project-preview { grid-template-columns: 1fr; }
+    .project-preview img { height: 200px; }
+    .project-description {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 }
 
-/* HP kecil */
+/* 20. RESPONSIVE — HP KECIL */
+@media (max-width: 450px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+        max-width: 240px;
+    }
+}
+
 @media (max-width: 380px) {
+    .navbar ul {
+        gap: 2px;
+        padding: 7px 8px;
+    }
+
     .navbar ul li a {
         padding: 6px 7px;
         font-size: 10px;
     }
 
-    #skills .skill-card {
-        padding: 18px;
+    .cert-card {
+        max-width: 270px;
+        padding: 10px;
     }
+
+    .cert-card img {
+        height: 145px;
+        max-height: 145px;
+    }
+
+    .container h2 { font-size: 25px; }
+
+    #skills .skills-grid { grid-template-columns: minmax(0, 1fr); }
+    #skills .skill-card { padding: 18px; }
 }
 
-/* ===== NAVBAR MOBILE: SEJAJAR SATU BARIS ===== */
-
-@media (max-width: 768px) {
-    .navbar-wrapper {
-        position: sticky;
-        top: 10px;
-        width: 100%;
-        padding: 0 10px;
-        overflow: hidden;
+/* 21. HOVER & ACCESSIBILITY */
+@media (hover: none) {
+    .contact-glass .contact-item:hover,
+    #contact .contact-item:hover {
         transform: none;
+        filter: none;
     }
 
-    .navbar {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-    }
-
-    .navbar ul {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        justify-content: flex-start !important;
-        align-items: center !important;
-
-        width: 100% !important;
-        max-width: 100% !important;
-
-        gap: 4px !important;
-        padding: 8px 10px !important;
-        margin: 0 !important;
-
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        white-space: nowrap !important;
-
-        border-radius: 30px;
-        scrollbar-width: none;
-    }
-
-    .navbar ul::-webkit-scrollbar {
-        display: none;
-    }
-
-    .navbar ul li {
-        flex: 0 0 auto !important;
-    }
-
-    .navbar ul li a {
-        display: inline-block !important;
-        padding: 8px 10px !important;
-        font-size: 11px !important;
-        white-space: nowrap !important;
-        flex-shrink: 0 !important;
+    .contact-glass .contact-item:hover img,
+    #contact .contact-item:hover img {
+        transform: none;
+        filter: none;
     }
 }
 
-/* HP kecil */
-@media (max-width: 380px) {
-    .navbar ul {
-        gap: 2px !important;
-        padding: 7px 8px !important;
+@media (prefers-reduced-motion: reduce) {
+    .hero h1,
+    .hero p,
+    .hero::before {
+        animation: none;
     }
 
-    .navbar ul li a {
-        padding: 7px 8px !important;
-        font-size: 10px !important;
+    .contact-glass .contact-item,
+    .contact-glass .contact-item img,
+    #contact .contact-item,
+    #contact .contact-item img {
+        transition: none !important;
     }
-}
-
-/* ===== SOCIAL MEDIA DI HERO / HOME ===== */
-
-.hero-socials {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-
-    margin-top: 24px;
-}
-
-/* Tombol icon */
-.hero-social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 46px;
-    height: 46px;
-
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 15px;
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-
-    box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.15),
-        inset 0 1px 1px rgba(255, 255, 255, 0.08);
-
-    transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-/* Ukuran logo */
-.hero-social-link img {
-    display: block;
-    width: 24px;
-    height: 24px;
-
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-
-    transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.3s ease;
-}
-
-/* Hover tombol */
-.hero-social-link:hover {
-    transform: translateY(-5px);
-
-    background: rgba(0, 255, 136, 0.10);
-    border-color: rgba(190, 255, 210, 0.35);
-
-    box-shadow:
-        0 10px 25px rgba(0, 255, 136, 0.08),
-        0 0 12px rgba(190, 255, 210, 0.08);
-}
-
-/* Hover logo */
-.hero-social-link:hover img {
-    transform: scale(1.12);
-    filter: brightness(0) invert(1)
-            drop-shadow(0 0 4px rgba(200, 255, 220, 0.5));
-}
-
-/* Klik */
-.hero-social-link:active {
-    transform: scale(0.96);
-}
-
-/* Tampilan HP */
-@media (max-width: 600px) {
-    .hero-socials {
-        gap: 14px;
-        margin-top: 20px;
-    }
-
-    .hero-social-link {
-        width: 42px;
-        height: 42px;
-        border-radius: 13px;
-    }
-
-    .hero-social-link img {
-        width: 22px;
-        height: 22px;
-    }
-}
-/* Instagram dibuat lebih besar */
-#contact .contact-item img[alt="Instagram"] {
-    width: 29px !important;
-    height: 29px !important;
-    max-width: 29px;
-    max-height: 29px;
-    transform: scale(1.2);
 }

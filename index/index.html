@@ -85,7 +85,7 @@
  <p>Hi, I'm Naira Putri Syaripa. A tenth-grade student at SMK Wikrama Bogor majoring in Software Engineering and Game Developement 
     (PPLG).
  </p>
- <p>I have interest in graphic design.</p>
+ <p>I have interest in graphic design. I want to become a full-stack developer in the future.</p>
  </div>
  </div>
 </section>
@@ -108,9 +108,9 @@
 </article>
 
 <article class="skill-card">
-  <img src="../ASSETS/FLOWGORITHM.png" alt="Flowgorithm">
-  <h3>Flowgorithm</h3>
-  <p>For creating flowcharts and understanding algorithms.</p>
+  <img src="../ASSETS/Kirooo.png" alt="Kiro">
+  <h3>Kiro</h3>
+  <p>For AI-powered coding and software development.</p>
 </article>
 
 <article class="skill-card">
@@ -160,29 +160,76 @@
  </div>
 </section>
 
+
 <!-- Portfolio Showcase -->
+
 <section id="portfolio" class="container reveal">
     <h2>Portfolio &amp; Designs</h2>
 
     <div class="portfolio-showcase">
 
-        <img
-            src="../ASSETS/Mockup Aplikasi CivicCare Modern.png"
-            alt="Mockup desain aplikasi CivicCare"
-            class="portfolio-mockup"
-        >
+        <div class="portfolio-projects">
 
-        <h3>CivicCare — Community App</h3>
+            <!-- PROJECT 1: CIVICCARE -->
+            <article class="portfolio-card">
+                <div class="portfolio-image">
+                    <img
+                        src="../ASSETS/Civic Care Start Up (1).png"
+                        alt="CivicCare Community App">
+                </div>
 
-        <p>
-            Desain UI/UX aplikasi CivicCare untuk layanan masyarakat,
-            mulai dari pembayaran zakat, kegiatan warga,
-            hingga laporan lingkungan.
-        </p>
+                <div class="portfolio-content">
+                    <span>UI/UX DESIGN • 2026</span>
 
-        <a href="#" class="btn-secondary">
-            View Project
-        </a>
+                    <h3>CivicCare — Community App</h3>
+
+                    <p>
+                        Desain UI/UX aplikasi CivicCare untuk layanan
+                        masyarakat, mulai dari pembayaran zakat,
+                        kegiatan warga, hingga laporan lingkungan.
+                    </p>
+
+                    <button class="view-project" onclick="openProject()">
+                        View Project 
+                    </button>
+                </div>
+            </article>
+
+            <!-- PROJECT 2: LIFE DASHBOARD -->
+            <article class="portfolio-card">
+                <div class="portfolio-image">
+                    <img
+                        src="../ASSETS/Life Dashboard.png"
+                        alt="Naira's Life Dashboard">
+                </div>
+
+                <div class="portfolio-content">
+                    <span>WEB DEVELOPMENT • 2026</span>
+
+                    <h3>Naira's Life Dashboard</h3>
+
+                    <p>
+                        Personal life dashboard untuk membantu
+                        mengatur aktivitas harian dan meningkatkan
+                        produktivitas.
+                    </p>
+  <div class="project-buttons">
+
+    <a href="https://naira4sy.github.io/-CodingCamp-16November2026-Naira/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="view-project">
+        Visit Website 
+    </a>
+
+</div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
 
     </div>
 </section>
@@ -220,5 +267,121 @@
     <p>&copy; 2026 Naira's Portfolio</p>
 </footer>
 <script src="../hJS/script.js"></script>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="project-modal" id="projectModal">
+
+    <div class="project-detail">
+
+        <button class="close-btn" onclick="closeProject()">
+            &times;
+        </button>
+
+        <div class="project-heading">
+            <span>MY PROJECT / 01</span>
+            <h2>CivicCare — Community App</h2>
+            <p>UI/UX Design • 2026</p>
+        </div>
+
+        <!-- PROJECT IMAGES -->
+        <div class="project-preview">
+
+            <div class="laptop-preview">
+                <img src="../ASSETS/Mockup Laptop Dashboard CivicCare (1).png"
+                     alt="CivicCare Desktop">
+                <p>Desktop Version</p>
+            </div>
+
+            <div class="mobile-preview">
+                <img src="../ASSETS/civiccare_mobile_mockup (1).png"
+                     alt="CivicCare Mobile">
+                <p>Mobile Version</p>
+            </div>
+
+        </div>
+        <div class="project-description">
+
+            <div class="about-project">
+                <h3>About This Project</h3>
+
+                <p>
+                    CivicCare merupakan desain aplikasi komunitas
+                    untuk membantu masyarakat mengakses berbagai
+                    layanan, seperti pembayaran zakat, kegiatan
+                    warga, dan laporan lingkungan.
+                </p>
+            </div>
+
+            <div class="project-info">
+
+                <div>
+                    <span>TOOLS</span>
+                    <p>Figma</p>
+                </div>
+
+                <div>
+                    <span>MY ROLE</span>
+                    <p>Data Analyst</p>
+                </div>
+
+                <div>
+                    <span>PLATFORM</span>
+                    <p>Mobile & Desktop</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="project-modal" id="dashboardModal">
+    <div class="project-detail">
+
+        <button class="close-btn"
+                onclick="closeDashboard()">
+            &times;
+        </button>
+
+        <div class="project-heading">
+            <span>MY PROJECT / 02</span>
+            <h2>Naira's Dashboard — Life Dashboard</h2>
+            <p>Web Development • 2026</p>
+        </div>
+
+        <div class="project-preview">
+            <img src="../ASSETS/Life Dashboard.png"
+                 alt="Naira's Dashboard Preview">
+        </div>
+
+        <div class="project-description">
+            <div class="about-project">
+                <h3>About This Project</h3>
+                <p>
+                    Dashboard pribadi untuk membantu mengatur
+                    aktivitas harian, menjaga fokus, dan
+                    meningkatkan produktivitas melalui fitur
+                    jam digital, Pomodoro Timer, dan
+                    Daily Motivation.
+                </p>
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span>TOOLS</span>
+                    <p>HTML, CSS, JavaScript</p>
+                </div>
+
+                <div>
+                    <span>MY ROLE</span>
+                    <p>Full Stack Developer</p>
+                </div>
+
+                <div>
+                    <span>PLATFORM</span>
+                    <p>Web</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
 </body>
 </html>
